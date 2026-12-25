@@ -80,8 +80,8 @@ footer a:hover { color: var(--accent); }
 
 @media (max-width: 48rem) {
   .page { display: block; padding: 1.5rem 1.25rem 3rem; }
-  .rail { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3rem; }
-  .rail nav { margin: 0; flex-direction: row; gap: 1.25rem; }
+  .rail { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 3rem; }
+  .rail nav { margin: 0; flex-flow: row wrap; justify-content: flex-end; gap: 0 1.25rem; }
   .rail nav a { padding: .75rem 0; }
   .name { margin-bottom: 1.5rem; }
   article h1 { font-size: 1.625rem; }

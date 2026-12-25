@@ -47,9 +47,32 @@ content:
     fields:
       - { name: body, label: Text, type: rich-text }
 
-  - name: misc
-    label: Misc page
-    type: file
-    path: content/misc.md
+  - name: pages
+    label: Menu sections
+    type: collection
+    path: content/pages
+    filename: "{primary}.md" # the title becomes the URL
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, order, draft]
+      default: { sort: order, order: asc }
     fields:
-      - { name: body, label: Text, type: rich-text }
+      - name: title
+        label: Title
+        description: The name shown in the menu.
+        type: string
+        required: true
+      - name: order
+        label: Menu position
+        description: Lower numbers come first. About and Writing always stay at the top.
+        type: number
+        default: 10
+      - name: draft
+        label: Draft
+        description: Turn off to publish.
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text

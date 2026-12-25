@@ -29,6 +29,11 @@ export default function (config) {
 
   config.addCollection("posts", (api) => api.getFilteredByGlob("content/writing/*.md"));
 
+  // Menu sections after About and Writing: lowest `order` first, then by title.
+  config.addCollection("sections", (api) =>
+    api.getFilteredByGlob("content/pages/*.md").sort((a, b) =>
+      (a.data.order ?? 10) - (b.data.order ?? 10) || String(a.data.title).localeCompare(String(b.data.title))));
+
   config.addFilter("longDate", (d) =>
     d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
   config.addFilter("isoDate", (d) => d.toISOString().slice(0, 10));

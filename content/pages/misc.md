@@ -1,7 +1,6 @@
 ---
-layout: page.njk
 title: Misc
-permalink: /misc/
+order: 10
 ---
 ## About this site
 

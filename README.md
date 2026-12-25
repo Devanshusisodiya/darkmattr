@@ -17,7 +17,7 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 ## Edit
 
 - `content/index.md`: about page
-- `content/misc.md`: misc page
+- `content/pages/`: menu sections, one file each
 - `content/_data/site.js`: name, description, footer links
 - `content/assets/style.css`: colors and type
 
