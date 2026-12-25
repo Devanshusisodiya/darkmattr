@@ -8,47 +8,6 @@ settings:
     merge: true # keep front matter that isn't listed here, such as `layout`
 
 content:
-  - name: writing
-    label: Posts
-    type: collection
-    path: content/writing
-    filename: "{primary}.md" # the title becomes the URL
-    subfolders: false
-    view:
-      primary: title
-      fields: [title, section, date, draft]
-      default: { sort: date, order: desc }
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: section
-        label: Section
-        description: Where the post is listed. Leave empty for Writing.
-        type: reference
-        options:
-          collection: pages
-          value: "{basename}"
-          label: "{primary}"
-          search: fields.title
-      - name: date
-        label: Date
-        type: date
-        required: true
-      - name: draft
-        label: Draft
-        description: Turn off to publish.
-        type: boolean
-        default: true
-      - name: description
-        label: Description
-        description: One line for link previews.
-        type: string
-      - name: body
-        label: Post
-        type: rich-text
-
   - name: about
     label: About page
     type: file
@@ -56,32 +15,40 @@ content:
     fields:
       - { name: body, label: Text, type: rich-text }
 
-  - name: pages
+  - name: sections
     label: Menu sections
     type: collection
-    path: content/pages
-    filename: "{primary}.md" # the title becomes the URL
-    subfolders: false
+    path: content/sections
+    filename: "{primary}/index.md" # the title becomes the URL
     view:
+      layout: tree
+      checkChildren: true
+      node: { filename: index.md, hideDirs: nodes }
       primary: title
-      fields: [title, order, draft]
+      fields: [title, order, date, draft]
       default: { sort: order, order: asc }
     fields:
       - name: title
         label: Title
-        description: The name shown in the menu.
         type: string
         required: true
-      - name: order
-        label: Menu position
-        description: Lower numbers come first. About and Writing always stay at the top.
-        type: number
-        default: 10
       - name: draft
         label: Draft
-        description: Turn off to publish.
+        description: Turn off to publish. A draft also hides everything inside it.
         type: boolean
         default: true
+      - name: date
+        label: Date
+        description: Shown on entries inside a section, newest first.
+        type: date
+      - name: order
+        label: Menu position
+        description: For top-level sections only. Lower numbers come first.
+        type: number
+      - name: description
+        label: Description
+        description: One line for link previews.
+        type: string
       - name: body
         label: Text
         type: rich-text

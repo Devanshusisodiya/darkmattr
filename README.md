@@ -5,7 +5,8 @@ Personal blog, built with [Eleventy](https://www.11ty.dev) and deployed to GitHu
 ## Write
 
     npm install
-    npm run new "Post Title"   # creates a draft in content/writing/
+    npm run new "Post Title"        # creates a draft in Writing
+    npm run new "Post Title" fafo   # or in another section
     npm run dev                # preview at http://localhost:8080
 
 Remove `draft: true` from the post and push to publish it.
@@ -17,8 +18,7 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 ## Edit
 
 - `content/index.md`: about page
-- `content/pages/`: menu sections, one file each
-- `content/writing/`: all posts. `section: name` lists a post under `content/pages/name.md` instead of Writing
+- `content/sections/`: menu sections, one folder each. Entries are folders inside them, nested to any depth.
 - `content/_data/site.js`: name, description, footer links
 - `content/assets/style.css`: colors and type
 

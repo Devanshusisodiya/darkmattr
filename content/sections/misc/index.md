@@ -1,6 +1,7 @@
 ---
 title: Misc
 order: 10
+draft: false
 ---
 ## About this site
 

@@ -44,7 +44,7 @@ article h1 { margin: 0; font-size: 2rem; font-weight: 750; letter-spacing: -.01e
 article > time { display: block; margin: .75rem 0 2.5rem; font-size: .9375rem; color: var(--quiet); }
 
 .posts { list-style: none; margin: 0; padding: 0; }
-.prose + .posts { margin-top: 2.5rem; }
+article:has(.prose) + .posts { margin-top: 2.5rem; }
 .posts li { border-bottom: 1px solid var(--line); }
 .posts a { display: grid; grid-template-columns: 1fr 10rem; gap: 1.5rem; align-items: baseline; padding: .8rem 0; text-decoration: none; line-height: 1.35; }
 .posts li:first-child a { padding-top: .2rem; }

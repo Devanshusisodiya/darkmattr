@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+{% set isSection = page.url | parentOf == "/" %}
+{% set entries = collections.entries | childrenOf(page.url) %}
+<article>
+{% if isSection %}
+  <h1 class="sr">{{ title }}</h1>
+{% else %}
+  <h1>{{ title }}</h1>
+  {% if date %}<time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% endif %}
+{% endif %}
+  {% if content | trim %}<div class="prose">{{ content | safe }}</div>{% endif %}
+</article>
+{% if entries.length %}
+<ul class="posts">
+{%- for entry in entries %}
+  <li><a href="{{ entry.url }}"><span>{{ entry.data.title }}{% if entry.data.draft %} (draft){% endif %}</span>{% if entry.data.date %}<time datetime="{{ entry.date | isoDate }}">{{ entry.date | longDate }}</time>{% endif %}</a></li>
+{%- endfor %}
+</ul>
+{% endif %}
