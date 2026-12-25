@@ -1,6 +1,6 @@
 ---
 title: How Performance Engineering struck me.
-draft: true
+draft: false
 date: 2026-12-26
 order: 2
 ---
