@@ -1,0 +1,55 @@
+# Configures the editor at https://app.pagescms.org
+media:
+  input: content/assets/images
+  output: /assets/images
+
+settings:
+  content:
+    merge: true # keep front matter that isn't listed here, such as `layout`
+
+content:
+  - name: writing
+    label: Writing
+    type: collection
+    path: content/writing
+    filename: "{primary}.md" # the title becomes the URL
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, date, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: draft
+        label: Draft
+        description: Turn off to publish.
+        type: boolean
+        default: true
+      - name: description
+        label: Description
+        description: One line for link previews.
+        type: string
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: about
+    label: About page
+    type: file
+    path: content/index.md
+    fields:
+      - { name: body, label: Text, type: rich-text }
+
+  - name: misc
+    label: Misc page
+    type: file
+    path: content/misc.md
+    fields:
+      - { name: body, label: Text, type: rich-text }

@@ -10,6 +10,10 @@ Personal blog, built with [Eleventy](https://www.11ty.dev) and deployed to GitHu
 
 Remove `draft: true` from the post and push to publish it.
 
+## Write in the browser
+
+Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open this repository. Saves are commits, so they deploy like any push. The editor is configured in `.pages.yml`.
+
 ## Edit
 
 - `content/index.md`: about page
