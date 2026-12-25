@@ -1,7 +1,8 @@
 ---
 title: How This Blog Works
+date: 2026-12-26
+draft: false
 description: Markdown files, one build step, no JavaScript.
-date: 2026-12-25
 ---
 Every post here is a Markdown file in a Git repository. Pushing to `main` builds the site and puts it on GitHub Pages.
 
