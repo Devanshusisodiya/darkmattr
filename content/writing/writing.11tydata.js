@@ -1,4 +1,6 @@
+import { sectionOf } from "../../sections.js";
+
 export default {
   layout: "post.njk",
-  permalink: (data) => `/writing/${data.page.fileSlug}/`,
+  permalink: (data) => `/${sectionOf(data.section)}/${data.page.fileSlug}/`,
 };

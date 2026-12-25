@@ -1,5 +1,5 @@
-// Every file in this folder becomes a page and a menu item.
+// Every file in this folder becomes a menu section: its own text, then its posts.
 export default {
-  layout: "page.njk",
+  layout: "section.njk",
   permalink: (data) => `/${data.page.fileSlug}/`,
 };

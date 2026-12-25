@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+<h1 class="sr">{{ title }}</h1>
+{% if content | trim %}<div class="prose">{{ content | safe }}</div>{% endif %}
+{% set posts = collections.posts | inSection(page.fileSlug) %}
+{% if posts.length %}{% include "post-list.njk" %}{% endif %}

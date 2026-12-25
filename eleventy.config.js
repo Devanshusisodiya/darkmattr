@@ -2,6 +2,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import site from "./content/_data/site.js";
+import { isDraftSection, sectionOf } from "./sections.js";
 
 export default function (config) {
   config.addPlugin(HtmlBasePlugin);
@@ -21,10 +22,10 @@ export default function (config) {
 
   config.addPassthroughCopy({ "content/assets": "assets" });
 
-  // `draft: true` posts show up in `npm run dev` but never in a real build.
+  // Drafts, and posts in a draft section, show up in `npm run dev` but never in a real build.
   config.addPreprocessor("drafts", "md", (data) => {
     const building = process.env.ELEVENTY_RUN_MODE === "build";
-    if (data.draft && building) return false;
+    if (building && (data.draft || isDraftSection(sectionOf(data.section)))) return false;
   });
 
   config.addCollection("posts", (api) => api.getFilteredByGlob("content/writing/*.md"));
@@ -34,6 +35,8 @@ export default function (config) {
     api.getFilteredByGlob("content/pages/*.md").sort((a, b) =>
       (a.data.order ?? 10) - (b.data.order ?? 10) || String(a.data.title).localeCompare(String(b.data.title))));
 
+  config.addFilter("sectionOf", sectionOf);
+  config.addFilter("inSection", (posts, slug) => posts.filter((post) => sectionOf(post.data.section) === slug));
   config.addFilter("longDate", (d) =>
     d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
   config.addFilter("isoDate", (d) => d.toISOString().slice(0, 10));

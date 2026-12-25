@@ -20,9 +20,9 @@
       <a class="mark" href="/" aria-label="{{ site.title }} home"><img src="/assets/mark.svg" width="40" height="40" alt=""></a>
       <nav aria-label="Main">
         <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>About</a>
-        <a href="/writing/"{% if page.url == "/writing/" %} aria-current="page"{% elif isPost %} class="within"{% endif %}>Writing</a>
+        <a href="/writing/"{% if page.url == "/writing/" %} aria-current="page"{% elif isPost and section | sectionOf == "writing" %} class="within"{% endif %}>Writing</a>
         {%- for item in collections.sections %}
-        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.data.title }}</a>
+        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif isPost and section | sectionOf == item.page.fileSlug %} class="within"{% endif %}>{{ item.data.title }}</a>
         {%- endfor %}
       </nav>
     </header>

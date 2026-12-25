@@ -18,6 +18,7 @@ Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open thi
 
 - `content/index.md`: about page
 - `content/pages/`: menu sections, one file each
+- `content/writing/`: all posts. `section: name` lists a post under `content/pages/name.md` instead of Writing
 - `content/_data/site.js`: name, description, footer links
 - `content/assets/style.css`: colors and type
 

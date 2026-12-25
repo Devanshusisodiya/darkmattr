@@ -9,20 +9,29 @@ settings:
 
 content:
   - name: writing
-    label: Writing
+    label: Posts
     type: collection
     path: content/writing
     filename: "{primary}.md" # the title becomes the URL
     subfolders: false
     view:
       primary: title
-      fields: [title, date, draft]
+      fields: [title, section, date, draft]
       default: { sort: date, order: desc }
     fields:
       - name: title
         label: Title
         type: string
         required: true
+      - name: section
+        label: Section
+        description: Where the post is listed. Leave empty for Writing.
+        type: reference
+        options:
+          collection: pages
+          value: "{basename}"
+          label: "{primary}"
+          search: fields.title
       - name: date
         label: Date
         type: date
