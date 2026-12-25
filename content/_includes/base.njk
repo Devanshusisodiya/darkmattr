@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} – {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ site.title }}">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="mark" href="/" aria-label="{{ site.title }} home"><img src="/assets/mark.svg" width="40" height="40" alt=""></a>
+      <nav aria-label="Main">
+        {%- for item in [["About", "/"], ["Writing", "/writing/"], ["Misc", "/misc/"]] %}
+        <a href="{{ item[1] }}"{% if page.url == item[1] %} aria-current="page"{% elif isPost and item[0] == "Writing" %} class="within"{% endif %}>{{ item[0] }}</a>
+        {%- endfor %}
+      </nav>
+    </header>
+    <div class="column">
+      <p class="name"><a href="/">{{ site.title }}</a></p>
+      <main id="main">
+        {{ content | safe }}
+      </main>
+      <footer>
+        <span>© {{ buildYear }} {{ site.title }}</span>
+        <span class="links">
+          {%- for label, href in site.links %}{% if href %}<a href="{{ href }}" rel="me">{{ label }}</a>{% endif %}{% endfor -%}
+          <a href="/feed.xml">RSS</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
