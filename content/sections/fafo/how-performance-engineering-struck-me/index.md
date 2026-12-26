@@ -2,7 +2,6 @@
 title: How Performance Engineering struck me.
 draft: false
 date: 2026-12-26
-order: 2
 ---
 Okay so I came across Performance Engineering the third time recently, the first time I heard about this was in a youtube video about Primeagen (I absolutely love this dude's videos), the second time from one of my friend who is a kickass engineer btw, and as he described it - `"performance engineers are the people you call when your stakes are high enough that you have to juice out every bit of performance from a system."` 
 
