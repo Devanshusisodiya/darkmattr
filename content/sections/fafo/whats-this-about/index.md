@@ -2,7 +2,6 @@
 title: Whats this about?
 draft: false
 date: 2026-12-26
-order: 1
 ---
 For those of you this who couldn't figure it out FAFO means Fucking Around and Finding Out. Basically means this is a log of everything I learn/come across/find interesting...the works.
 
