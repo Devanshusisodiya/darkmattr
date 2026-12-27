@@ -33,3 +33,5 @@ class Point;
 ```
 
 I feel like I'm starting to get the hang of it. Seems like there might be things here better than the way I was used to do it. And diving a bit deeper into it revealed that this particular feature of the language is written in over 10K lines in the LLVM project [here.](https://github.com/llvm/llvm-project/blob/main/clang/lib/Sema/SemaOverload.cpp)
+
+By the way, as I read more and more, I noticed that I never gave much thought on how this entire compilation even works. Linking seems like a very interesting topic to dive deep into.
